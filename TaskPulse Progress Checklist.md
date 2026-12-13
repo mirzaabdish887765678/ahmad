@@ -11,10 +11,10 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 ## Overall Progress
 - [ ] Phase 0: Preparation
 - [ ] Phase 1: Project Setup and Database
-- [ ] Phase 2: Login and Members
-- [ ] Phase 3: Tasks and Submissions
-- [ ] Phase 4: Penalties, Settings, Audit and Cron Endpoint
-- [ ] Phase 5: Dashboards, Charts and CSV Export
+- [x] Phase 2: Login and Members
+- [x] Phase 3: Tasks and Submissions
+- [x] Phase 4: Penalties, Settings, Audit and Cron Endpoint
+- [x] Phase 5: Dashboards, Charts and CSV Export
 - [ ] Phase 6: Deployment and Cron Job
 - [ ] Final Testing
 
@@ -53,7 +53,7 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 - [x] Migration runs without errors
 - [x] App opens at http://localhost:3000
 - [ ] All tables are visible in Neon
-- [ ] Code committed to GitHub
+- [x] Code committed to GitHub
 
 ## Phase 2: Login and Members (PDF sections 02, 4.1, 4.2)
 **Feature: Login and security**
@@ -76,7 +76,7 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 - [x] New member can log in
 - [x] Member cannot open `/admin` pages
 - [x] Deactivated user cannot log in
-- [ ] Code committed to GitHub
+- [x] Code committed to GitHub
 
 ## Phase 3: Tasks and Submissions (PDF sections 03, 4.3, 4.4)
 **Feature: Task management**
@@ -105,7 +105,7 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 - [x] Before cutoff gives ON_TIME, after it gives LATE
 - [x] Tests pass for exact cutoff moments
 - [x] Member cannot see another member's task
-- [ ] Code committed to GitHub
+- [x] Code committed to GitHub
 
 ## Phase 4: Penalties, Settings, Audit and Cron Endpoint (PDF sections 4.5 to 4.8, 4.11, 9.1)
 **Feature: System settings**
@@ -148,7 +148,7 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 
 **Check**
 - [x] Calling the endpoint twice creates no duplicate
-- [ ] Code committed to GitHub
+- [x] Code committed to GitHub
 
 ## Phase 5: Dashboards, Charts and CSV Export (PDF sections 4.9, 4.10)
 **Feature: Dashboards**
@@ -171,11 +171,11 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 **Check**
 - [x] Chart numbers match a manual count
 - [x] CSV opens correctly
-- [ ] Code committed to GitHub
+- [x] Code committed to GitHub
 
 ## Phase 6: Deployment and Cron Job (PDF section 9.2)
 **Deployment**
-- [ ] Push code to GitHub (without `.env`)
+- [x] Push code to GitHub (without `.env`)
 - [ ] Import project in Vercel
 - [ ] Add DATABASE_URL and DIRECT_URL
 - [ ] Add BETTER_AUTH_SECRET and BETTER_AUTH_URL
