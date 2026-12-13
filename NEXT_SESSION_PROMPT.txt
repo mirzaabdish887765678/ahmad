@@ -1,0 +1,13 @@
+Read `TaskPulse Project Proposal v2.pdf`, `TaskPulse Progress Checklist.md`, `HANDOVER.md`, and `AGENTS.md` completely before doing anything.
+
+Follow all rules in `HANDOVER.md`:
+- Talk to me in simple Roman Urdu (keep all code, comments, filenames, and docs in English).
+- Build ONE feature at a time and follow `TaskPulse Progress Checklist.md` in order.
+- Never tick checklist boxes or move to the next feature/phase until I verify and say OK.
+- Never put secrets or passwords in code, chat, or Git.
+
+Current status from `HANDOVER.md`:
+- Phase 0 & Phase 1 are complete locally (using local PostgreSQL; Neon & GitHub push are deferred until Phase 6).
+- Phase 2 Feature 1 (Login and security) is built and passed automated tests, and its checklist boxes are still unticked pending my confirmation.
+
+Start by asking me in simple Roman Urdu if Phase 2 Feature 1 (Login and security) worked fine in my browser test and if you can tick its boxes in `TaskPulse Progress Checklist.md` and proceed to Phase 2 Feature 2 (Member management). Wait for my reply before making edits (unless I tell you an issue to fix first).

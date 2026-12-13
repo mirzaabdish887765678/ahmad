@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum AssignmentStatus {
+  PENDING
+  ON_TIME
+  LATE
+  MISSED
+}
+
+enum PenaltyType {
+  LATE
+  MISSED
+  MANUAL
+}
+
+enum PenaltyStatus {
+  UNPAID
+  PAID
+  WAIVED
+}
+
+enum PenaltyUnit {
+  Points
+  PKR
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  role          Role     @default(MEMBER)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions         Session[]
+  accounts         Account[]
+  createdTasks     Task[]           @relation("TaskCreator")
+  assignments      TaskAssignment[]
+  penalties        Penalty[]        @relation("UserPenalties")
+  updatedPenalties Penalty[]        @relation("PenaltyUpdater")
+  auditLogs        AuditLog[]       @relation("AuditActor")
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @default(now())
+  updatedAt  DateTime? @updatedAt
+
+  @@map("verification")
+}
+
+model Task {
+  id                  String    @id @default(cuid())
+  title               String
+  description         String
+  category            String
+  dueDate             DateTime
+  graceMinutes        Int?
+  customLatePenalty   Int?
+  customMissedPenalty Int?
+  createdById         String
+  createdBy           User      @relation("TaskCreator", fields: [createdById], references: [id])
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  deletedAt           DateTime?
+
+  assignments TaskAssignment[]
+
+  @@index([deletedAt, dueDate])
+}
+
+model TaskAssignment {
+  id              String           @id @default(cuid())
+  taskId          String
+  task            Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User             @relation(fields: [userId], references: [id])
+  status          AssignmentStatus @default(PENDING)
+  extendedDueDate DateTime?
+  submittedAt     DateTime?
+  note            String?
+  proofUrl        String?
+  adminNote       String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  penalties Penalty[]
+
+  @@unique([taskId, userId])
+  @@index([userId, status])
+}
+
+model Penalty {
+  id           String          @id @default(cuid())
+  userId       String
+  user         User            @relation("UserPenalties", fields: [userId], references: [id])
+  assignmentId String?
+  assignment   TaskAssignment? @relation(fields: [assignmentId], references: [id])
+  type         PenaltyType
+  amount       Int
+  reason       String
+  status       PenaltyStatus   @default(UNPAID)
+  autoKey      String?         @unique
+  waiveReason  String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  updatedById  String?
+  updatedBy    User?           @relation("PenaltyUpdater", fields: [updatedById], references: [id])
+
+  @@index([userId, status])
+}
+
+model PenaltyRule {
+  id           String   @id @default(cuid())
+  minHoursLate Float
+  maxHoursLate Float
+  amount       Int
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SystemSettings {
+  id                   String      @id @default("default")
+  defaultLatePenalty   Int         @default(100)
+  defaultMissedPenalty Int         @default(300)
+  defaultGraceMinutes  Int         @default(15)
+  lateWindowHours      Int         @default(24)
+  penaltyUnit          PenaltyUnit @default(Points)
+  autoPenaltyEnabled   Boolean     @default(true)
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  actor     User     @relation("AuditActor", fields: [actorId], references: [id])
+  action    String
+  entity    String
+  entityId  String
+  oldValue  Json?
+  newValue  Json?
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
