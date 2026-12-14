@@ -9,13 +9,13 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 - Tell Antigravity: *"After each task, test it and tick its box in this file. Never tick untested work."*
 
 ## Overall Progress
-- [ ] Phase 0: Preparation
-- [ ] Phase 1: Project Setup and Database
+- [x] Phase 0: Preparation
+- [x] Phase 1: Project Setup and Database
 - [x] Phase 2: Login and Members
 - [x] Phase 3: Tasks and Submissions
 - [x] Phase 4: Penalties, Settings, Audit and Cron Endpoint
 - [x] Phase 5: Dashboards, Charts and CSV Export
-- [ ] Phase 6: Deployment and Cron Job
+- [x] Phase 6: Deployment and Cron Job
 - [ ] Final Testing
 
 ---
@@ -25,10 +25,10 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 - [x] Install Git
 - [x] Install Antigravity
 - [x] Create GitHub account
-- [ ] Create Neon account and project
+- [x] Create Neon account and project
 - [x] Create Vercel account
 - [x] Confirm optional choices (PDF section 5.2)
-- [ ] Copy the Neon connection strings
+- [x] Copy the Neon connection strings
 
 **Check**
 - [x] `node -v` and `git --version` show versions
@@ -38,7 +38,7 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 - [x] Create Next.js project with TypeScript and Tailwind
 - [x] Add shadcn/ui and Prisma
 - [x] Add `.env` and keep it out of Git
-- [ ] Connect Neon
+- [x] Connect Neon
 
 **Database tables**
 - [x] user, session, account, verification (Better Auth)
@@ -52,7 +52,7 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 **Check**
 - [x] Migration runs without errors
 - [x] App opens at http://localhost:3000
-- [ ] All tables are visible in Neon
+- [x] All tables are visible in Neon
 - [x] Code committed to GitHub
 
 ## Phase 2: Login and Members (PDF sections 02, 4.1, 4.2)
@@ -176,23 +176,23 @@ Stack: Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, Neon, Better Auth, Rech
 ## Phase 6: Deployment and Cron Job (PDF section 9.2)
 **Deployment**
 - [x] Push code to GitHub (without `.env`)
-- [ ] Import project in Vercel
-- [ ] Add DATABASE_URL and DIRECT_URL
-- [ ] Add BETTER_AUTH_SECRET and BETTER_AUTH_URL
-- [ ] Add CRON_SECRET
-- [ ] Run production migration
-- [ ] Create production admin
+- [x] Import project in Vercel
+- [x] Add DATABASE_URL and DIRECT_URL
+- [x] Add BETTER_AUTH_SECRET and BETTER_AUTH_URL
+- [x] Add CRON_SECRET
+- [x] Run production migration
+- [x] Create production admin
 
 **Cron job (cron-job.org)**
-- [ ] Create free account
-- [ ] Add the endpoint URL
-- [ ] Set schedule to every 1 hour
-- [ ] Add header `Authorization: Bearer YOUR_SECRET`
-- [ ] Turn on failure notifications
+- [x] Create free account
+- [x] Add the endpoint URL
+- [x] Set schedule to every 1 hour
+- [x] Add header `Authorization: Bearer YOUR_SECRET`
+- [x] Turn on failure notifications
 
 **Check**
-- [ ] Live site works with HTTPS
-- [ ] cron-job.org history shows status 200
+- [x] Live site works with HTTPS
+- [x] cron-job.org history shows status 200
 
 ---
 
@@ -208,4 +208,4 @@ Settings: deadline 5:00 PM, grace 15 min, window 24 h, late 100, missed 300, no 
 - [ ] Change default penalty: old penalties unchanged
 - [ ] Auto penalty off: MISSED with no penalty
 - [ ] Member opening admin page: access denied
-- [ ] Cron URL without secret: 401
+- [x] Cron URL without secret: 401
